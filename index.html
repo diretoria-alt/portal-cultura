@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Instituto Gaiato · Cultura em Rede</title>
+<meta name="description" content="Instituto Gaiato — arte, educação e transformação social no Acre. Formações e projetos culturais.">
+<meta name="theme-color" content="#1B3D2E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --verde:#1B3D2E; --verde2:#2E5C3F; --verde3:#122A1F;
+  --areia:#CCA04C; --terra:#9E4C25; --creme:#F5F1E8; --verdeclaro:#E0ECE5;
+  --bg:#F5F1E8; --card:#FFFFFF; --tx:#1A1A1A; --tx2:#5a5a52; --linha:#E2DCCE;
+  --sombra:0 2px 14px rgba(27,61,46,.10);
+}
+[data-tema="escuro"]{
+  --bg:#0E1F17; --card:#16291F; --tx:#EDE9DD; --tx2:#A8B0A0; --linha:#26382D;
+  --creme:#122A1F; --verdeclaro:#1A3326; --sombra:0 2px 16px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+
+header{position:sticky;top:0;z-index:50;background:var(--verde);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.topo{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 18px}
+.logo{width:42px;height:42px;flex:none}
+.topo h1{font-size:1.08rem;font-weight:700;letter-spacing:.02em;line-height:1.1}
+.topo small{display:block;font-weight:400;font-size:.72rem;color:var(--areia)}
+.topo .esp{flex:1}
+.btn-tema{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:5px 13px;cursor:pointer;font-size:.85rem}
+nav{background:var(--verde3);overflow-x:auto}
+nav .abas{max-width:1080px;margin:0 auto;display:flex;white-space:nowrap}
+nav button{background:none;border:none;color:#cfd8cf;padding:12px 18px;cursor:pointer;font-size:.92rem;border-bottom:3px solid transparent;transition:.2s}
+nav button.ativa{color:var(--areia);border-bottom-color:var(--areia);font-weight:600}
+nav button:hover{color:#fff}
+
+main{max-width:1080px;margin:0 auto;padding:26px 18px 80px}
+.pagina{display:none;animation:surge .35s ease}
+.pagina.ativa{display:block}
+@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2.titulo{font-size:1.7rem;color:var(--verde);margin-bottom:4px}
+[data-tema="escuro"] h2.titulo{color:var(--areia)}
+p.sub{color:var(--tx2);margin-bottom:24px}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--sombra);padding:22px;margin-bottom:18px;border:1px solid var(--linha)}
+
+.hero{background:linear-gradient(135deg,var(--verde) 0%,var(--verde3) 100%);color:#fff;border-radius:18px;padding:44px 32px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(204,160,76,.30),transparent 70%)}
+.hero .tag{display:inline-block;background:var(--areia);color:var(--verde3);font-weight:700;font-size:.72rem;letter-spacing:.12em;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h2{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12;margin-bottom:12px}
+.hero p{max-width:600px;color:#d8e2d8;font-size:1rem}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.proj{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--linha);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(27,61,46,.18)}
+.proj .capa{height:88px;display:flex;align-items:flex-end;padding:14px 18px;position:relative}
+.proj .capa h3{color:#fff;font-size:1.15rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.3);z-index:1}
+.proj .corpo{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.proj .meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:.72rem;background:var(--verdeclaro);color:var(--verde);padding:3px 10px;border-radius:14px;font-weight:600}
+[data-tema="escuro"] .chip{color:var(--areia)}
+.status{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:14px;color:#fff}
+.st-exec{background:var(--terra)} .st-concl{background:var(--verde2)} .st-breve{background:#8A8478}
+.proj .resumo{font-size:.88rem;color:var(--tx2);flex:1}
+.proj .acao{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:700;font-size:.9rem;color:var(--verde2)}
+[data-tema="escuro"] .proj .acao{color:var(--areia)}
+.proj .acao.off{color:var(--tx2);font-weight:500}
+
+.info p{margin-bottom:12px}
+.contato a{color:var(--verde2);font-weight:600}
+[data-tema="escuro"] .contato a{color:var(--areia)}
+.numeros{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.numeros div{text-align:center}
+.numeros b{display:block;font-size:1.9rem;color:var(--areia)}
+.numeros span{font-size:.78rem;color:#cfd8cf}
+
+footer{background:var(--verde3);color:#9fb2a4;text-align:center;padding:26px 18px;font-size:.8rem}
+footer b{color:var(--areia)}
+#instalar{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;border:none;border-radius:26px;padding:12px 24px;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:60}
+.aviso-off{display:none;background:var(--areia);color:var(--verde3);text-align:center;font-size:.8rem;padding:6px;font-weight:600}
+body.offline .aviso-off{display:block}
+@media(max-width:600px){.hero{padding:30px 22px}}
+</style>
+</head>
+<body>
+<div class="aviso-off">Você está offline — o portal continua funcionando 🌿</div>
+<header>
+  <div class="topo">
+    <svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#CCA04C"/><path d="M32 10c-9 8-14 16-14 25a14 14 0 0028 0c0-9-5-17-14-25z" fill="#1B3D2E"/><path d="M32 22v24M32 30l-6-5M32 36l7-6" stroke="#CCA04C" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    <div><h1>Instituto Gaiato<small>Cultura em Rede · Acre</small></h1></div>
+    <div class="esp"></div>
+    <button class="btn-tema" id="btnTema" aria-label="Alternar tema">🌙</button>
+  </div>
+  <nav><div class="abas" id="abas">
+    <button data-rota="inicio" class="ativa">Início</button>
+    <button data-rota="projetos">Projetos</button>
+    <button data-rota="sobre">O Instituto</button>
+    <button data-rota="contato">Contato</button>
+  </div></nav>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<section class="pagina ativa" id="pg-inicio">
+  <div class="hero">
+    <span class="tag">INSTITUTO GAIATO</span>
+    <h2>A arte de brincar com<br>leveza, afeto e território.</h2>
+    <p>Organização cultural e Pontão de Cultura sediado em Rio Branco — Acre, atuando nas intersecções entre arte, educação e transformação social. Aqui reunimos nossas formações e projetos culturais.</p>
+    <div class="numeros" id="numeros"></div>
+  </div>
+  <h2 class="titulo">Projetos em destaque</h2>
+  <p class="sub">Toque em um projeto para acessá-lo.</p>
+  <div class="grade" id="gradeDestaque"></div>
+</section>
+
+<!-- PROJETOS -->
+<section class="pagina" id="pg-projetos">
+  <h2 class="titulo">Todos os projetos</h2>
+  <p class="sub">Formações e ações culturais do Instituto Gaiato.</p>
+  <div class="grade" id="gradeProjetos"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="pagina" id="pg-sobre">
+  <h2 class="titulo">O Instituto Gaiato</h2>
+  <p class="sub">Arte, educação e cuidado — a partir do território.</p>
+  <div class="card info">
+    <p>O <b>Instituto Recreativo Desportivo Cultural Gaiato Ajuntamento</b> (Instituto Gaiato) é uma organização cultural e Pontão de Cultura sediado em Rio Branco, Acre. A partir da noção de <b>“gaiatice”</b> — a arte de brincar com leveza e afeto —, desenvolvemos ações que usam o lúdico como ferramenta de cuidado, fortalecimento de vínculos e produção de cultura popular.</p>
+    <p>Atuamos nas intersecções entre arte, educação e transformação social, com projetos que vão da maternidade atípica à formação em gestão cultural digital, sempre enraizados nas realidades e nos saberes dos territórios acreanos.</p>
+    <p style="font-size:.85rem;color:var(--tx2)">CNPJ: 54.813.754/0001-90 · Rio Branco — Acre</p>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="pagina" id="pg-contato">
+  <h2 class="titulo">Contato</h2>
+  <p class="sub">Fale com a coordenação do Instituto.</p>
+  <div class="card contato">
+    <p>📧 <a href="mailto:diretoria@institutogaiato.org">diretoria@institutogaiato.org</a></p>
+    <p>🌐 <a href="https://institutogaiato.org">institutogaiato.org</a></p>
+    <p style="font-size:.85rem;color:var(--tx2);margin-top:8px">Instituto Gaiato · Rio Branco — Acre</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Instituto Gaiato</b> · Cultura em Rede<br>
+  Arte, educação e transformação social · Rio Branco — Acre<br>
+  <span style="opacity:.7">Feito com afeto pelos territórios da floresta 🌿</span>
+</footer>
+<button id="instalar">📲 Instalar o portal</button>
+
+<script>
+/* ═══════════ DADOS DOS PROJETOS ═══════════
+   Para adicionar um projeto novo: copie um objeto e ajuste os campos.
+   status: 'exec' (em execução) · 'concl' (concluído) · 'breve' (em breve)
+   url: endereço do app do curso (ou vazio '' se não houver)              */
+const PROJETOS = [
+ {
+   id:'cultura-em-rede', titulo:'Cultura em Rede', cor:'#1B3D2E', destaque:true,
+   ano:'2026', edital:'Edital 011/2025 · FEM/PNAB 2', status:'exec',
+   resumo:'Formação Estratégica em Gestão Cultural Digital para 22 agentes culturais do Acre. Curso remoto de 40 horas em 6 módulos.',
+   url:'https://cultura.institutogaiato.org', acao:'Acessar o app do curso'
+ },
+ {
+   id:'vozes-e-vinculos', titulo:'Vozes e Vínculos', cor:'#9E4C25', destaque:true,
+   ano:'2025–2026', edital:'Arte e Patrimônio nº 05/2025 · FUNCULTURA', status:'concl',
+   resumo:'Arte e afeto na maternidade atípica: acolhimento, vínculos e cuidado psicossocial de mães e responsáveis por crianças com TEA, em Rio Branco e Bujari.',
+   url:'', acao:'Projeto concluído'
+ },
+];
+
+const STATUS = {exec:['Em execução','st-exec'], concl:['Concluído','st-concl'], breve:['Em breve','st-breve']};
+
+function cardProjeto(p){
+  const [rot,cl]=STATUS[p.status]||STATUS.breve;
+  const temUrl=p.url&&p.url.length>4;
+  const inner=`
+    <div class="capa" style="background:linear-gradient(135deg,${p.cor},${escurecer(p.cor)})"><h3>${p.titulo}</h3></div>
+    <div class="corpo">
+      <div class="meta"><span class="status ${cl}">${rot}</span><span class="chip">${p.ano}</span></div>
+      <div class="chip" style="background:transparent;padding:0;color:var(--tx2);font-weight:500;font-size:.78rem">${p.edital}</div>
+      <p class="resumo">${p.resumo}</p>
+      <div class="acao ${temUrl?'':'off'}">${p.acao} ${temUrl?'→':''}</div>
+    </div>`;
+  if(temUrl) return `<a class="proj" href="${p.url}" target="_blank" rel="noopener">${inner}</a>`;
+  return `<div class="proj">${inner}</div>`;
+}
+function escurecer(hex){
+  const n=parseInt(hex.slice(1),16);
+  const f=c=>Math.max(0,Math.floor(c*.55)).toString(16).padStart(2,'0');
+  return '#'+f(n>>16)+f(n>>8&255)+f(n&255);
+}
+
+document.getElementById('gradeProjetos').innerHTML = PROJETOS.map(cardProjeto).join('');
+document.getElementById('gradeDestaque').innerHTML = PROJETOS.filter(p=>p.destaque).map(cardProjeto).join('');
+
+/* números do hero */
+const nProj=PROJETOS.length, nExec=PROJETOS.filter(p=>p.status==='exec').length;
+document.getElementById('numeros').innerHTML=
+ `<div><b>${nProj}</b><span>projetos</span></div>`+
+ `<div><b>${nExec}</b><span>em execução</span></div>`+
+ `<div><b>Acre</b><span>território</span></div>`;
+
+/* navegação */
+const abas=document.getElementById('abas');
+function irPara(rota){
+  document.querySelectorAll('.pagina').forEach(p=>p.classList.remove('ativa'));
+  (document.getElementById('pg-'+rota)||document.getElementById('pg-inicio')).classList.add('ativa');
+  abas.querySelectorAll('button').forEach(b=>b.classList.toggle('ativa',b.dataset.rota===rota));
+  window.scrollTo({top:0});
+}
+abas.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.rota;});
+window.addEventListener('hashchange',()=>irPara((location.hash||'#inicio').slice(1)));
+
+/* tema */
+const btnTema=document.getElementById('btnTema');
+function aplicarTema(t){document.documentElement.dataset.tema=t;btnTema.textContent=t==='escuro'?'☀️':'🌙';localStorage.setItem('ig_tema',t);}
+aplicarTema(localStorage.getItem('ig_tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));
+btnTema.onclick=()=>aplicarTema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro');
+
+/* PWA */
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+let promptInstalar=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;document.getElementById('instalar').style.display='block';});
+document.getElementById('instalar').onclick=async()=>{if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;document.getElementById('instalar').style.display='none';};
+function redeStatus(){document.body.classList.toggle('offline',!navigator.onLine);}
+window.addEventListener('online',redeStatus);window.addEventListener('offline',redeStatus);redeStatus();
+
+irPara((location.hash||'#inicio').slice(1));
+</script>
+</body>
+</html>
